@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lunar DEM Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background-color: #101820;
+            color: white;
+        }
+        input[type="file"] {
+            margin: 20px;
+        }
+        img {
+            margin: 20px;
+            max-height: 300px;
+            border: 2px solid #fff;
+        }
+        .button {
+            padding: 10px 25px;
+            background-color: #f26b38;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lunar Digital Elevation Model(DEM) Generator</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <br>
+        <button type="submit" class="button">Generate DEM</button>
+    </form>
+
+    {% if input_image %}
+        <h2>Input Image</h2>
+        <img src="{{ input_image }}" alt="Input Image">
+    {% endif %}
+
+    {% if output_image %}
+    <div style="display: flex; justify-content: center; gap: 40px; margin-top: 20px;">
+        <div>
+            <h3>Grayscale DEM / Disparity Map</h3>
+            <img src="{{ url_for('static', filename='output/gray_dem.png') }}" width="400">
+        </div>
+        <div>
+            <h3>Color-Mapped DEM</h3>
+            <img src="{{ url_for('static', filename='output/color_dem.png') }}" width="400">
+        </div>
+    </div>
+{% endif %}
+</body>
+</html>
